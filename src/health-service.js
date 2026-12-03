@@ -64,6 +64,11 @@ function createHealthService(store) {
   function recommendFor(slot, scene, seed) {
     const s = state();
     const target = s.meals ? s.meals[slot] : 600;
+    // 「换一批」的种子形如 `2026-12-03#2`：把序号取出来当轮换步进。
+    // 只靠 hash 的话候选池小的时候相邻两批会撞到同一组，用户点了像没反应。
+    const m = seed ? /#(\d+)$/.exec(seed) : null;
+    const batch = m ? Number(m[1]) : 0;
+    const seedKey = seed ? seed.replace(/#\d+$/, '') : s.date;
     const res = recommend({
       slot,
       targetKcal: target,
@@ -72,7 +77,8 @@ function createHealthService(store) {
       goal: (s.profile && s.profile.goal) || 'keep',
       recentIds: recentComboIds(),
       // 默认用日期做种：当天结果稳定。点「换一批」时传新种子重掷。
-      seed: seed || s.date,
+      seed: seedKey,
+      batch,
       count: 3,
     });
     return {
@@ -89,11 +95,17 @@ function createHealthService(store) {
       return { ok: false, error: '身高、体重、年龄填得不太对，检查一下' };
     }
     const kg = Math.round(Number(profile.weightKg) * 10) / 10;
-    store.set({
+    const patch = {
       profile: { ...profile, weightKg: kg },
       // 改档案时顺手记一条今天的体重，用户不用再单独记一次
       weights: { [H.todayKey()]: kg },
-    });
+    };
+    // 忌口在档案里填，但推荐引擎读的是偏好。两处各存一份迟早会打架，
+    // 这里把档案里的忌口同步过去，保证「填了忌口就真的不推」。
+    if (Array.isArray(profile.dislikes)) {
+      patch.prefs = { ...store.get().prefs, dislikes: profile.dislikes.slice() };
+    }
+    store.set(patch);
     return { ok: true, state: state() };
   }
 

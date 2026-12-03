@@ -69,11 +69,16 @@ function rank(list, { targetKcal, goal, recentIds }) {
   return fresh.concat(stale).map((x) => x.combo);
 }
 
-/** 从前几名里按种子轮换：同一天刷新结果不变，隔天会换 */
-function rotate(list, key, count) {
+/**
+ * 从前几名里按种子轮换：同一天刷新结果不变，隔天会换。
+ *
+ * batch 是「换一批」的步进。只有 hash 的话，候选池小时会把相邻两批转到同一个位置
+ * （5 个轮换位 → 20% 概率点"换一批"没反应）。加上步进，连续两批必定不同。
+ */
+function rotate(list, key, count, batch = 0) {
   if (!list.length || count <= 0) return [];
   const head = list.slice(0, Math.max(count + 2, 5));
-  const off = hash(key) % head.length;
+  const off = (hash(key) + batch) % head.length;
   return head.slice(off).concat(head.slice(0, off)).slice(0, count);
 }
 
@@ -86,6 +91,7 @@ function recommend(opts) {
     goal = 'keep',
     recentIds = [],
     seed = '',
+    batch = 0,
     count = 3,
   } = opts;
 
@@ -98,14 +104,14 @@ function recommend(opts) {
   });
 
   const rankedInScene = rank(inScene, { targetKcal, goal, recentIds });
-  let cards = rotate(rankedInScene, `${seed}|${slot}|${scene || 'all'}`, count);
+  let cards = rotate(rankedInScene, `${seed}|${slot}|${scene || 'all'}`, count, batch);
 
   // 场景筛完不够 3 张，用同餐次的其他场景补上。
   // 用户选了「带饭」不代表只能看带饭的东西 —— 空着比给个别的选择更糟。
   if (cards.length < count) {
     const rest = sameSlot.filter((c) => clean(c) && !inScene.includes(c));
     const rankedRest = rank(rest, { targetKcal, goal, recentIds });
-    const more = rotate(rankedRest, `${seed}|${slot}|${scene || 'all'}|fill`, count - cards.length);
+    const more = rotate(rankedRest, `${seed}|${slot}|${scene || 'all'}|fill`, count - cards.length, batch);
     cards = cards.concat(more);
   }
 
