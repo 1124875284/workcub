@@ -1,0 +1,69 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  html, body { margin: 0; background: transparent; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<canvas id="icon" width="1024" height="1024"></canvas>
+<script src="../src/shared/pet-art.js"></script>
+<script>
+(function () {
+  'use strict';
+  // 图标：iOS/macOS 风格的圆角方块底 + 居中的宠物
+  const S = 1024;
+  const c = document.getElementById('icon');
+  const ctx = c.getContext('2d');
+
+  // 底
+  const R = 228;
+  ctx.beginPath();
+  ctx.moveTo(R, 0);
+  ctx.arcTo(S, 0, S, S, R);
+  ctx.arcTo(S, S, 0, S, R);
+  ctx.arcTo(0, S, 0, 0, R);
+  ctx.arcTo(0, 0, S, 0, R);
+  ctx.closePath();
+
+  const g = ctx.createLinearGradient(0, 0, 0, S);
+  g.addColorStop(0, '#B79EF9');
+  g.addColorStop(0.55, '#9A7BEE');
+  g.addColorStop(1, '#8467E0');
+  ctx.fillStyle = g;
+  ctx.fill();
+
+  // 左上角一点高光，别让它是一块死板的色块
+  const hl = ctx.createRadialGradient(S * 0.28, S * 0.16, 0, S * 0.28, S * 0.16, S * 0.72);
+  hl.addColorStop(0, 'rgba(255,255,255,0.30)');
+  hl.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = hl;
+  ctx.fill();
+
+  // 宠物先画在小画布上，再整体缩放摆放，避免直接算坐标
+  const box = document.createElement('canvas');
+  box.width = 400;
+  box.height = 400;
+  PetArt.draw(box.getContext('2d'), {
+    w: 400, h: 400, dpr: 1, t: 0, plump: 0.5, squish: 0, mood: 'idle',
+    gaze: { x: 0.25, y: 0.1 }, blink: 1,
+  });
+
+  // 宠物背后一圈柔光，不然紫底紫猫糊成一片
+  const glow = ctx.createRadialGradient(S / 2, S * 0.52, 0, S / 2, S * 0.52, S * 0.42);
+  glow.addColorStop(0, 'rgba(255,255,255,0.55)');
+  glow.addColorStop(0.6, 'rgba(255,255,255,0.18)');
+  glow.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = glow;
+  ctx.fill();
+
+  // 400 画布里宠物大约占 y 65~375，视觉中心在 0.55 处，
+  // 按这个把它的中心对到画布中心
+  const size = 880;
+  ctx.drawImage(box, (S - size) / 2, S / 2 - 0.55 * size, size, size);
+})();
+</script>
+</body>
+</html>

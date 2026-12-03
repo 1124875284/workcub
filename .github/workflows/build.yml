@@ -1,0 +1,46 @@
+name: 打包
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-14
+            target: --mac
+            artifact: mac
+          - os: windows-latest
+            target: --win
+            artifact: win
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: npm test
+      - run: npx electron scripts/make-icon.js
+        # 图标用 Electron 渲染，需要图形环境；无头 runner 上跳过不致命
+        continue-on-error: true
+      - run: npm run dist:mac
+        if: runner.os == 'macOS'
+      - run: npm run dist:win
+        if: runner.os == 'Windows'
+        env:
+          # 没配证书就出未签名包；配了 CSC_* 的话这里会自动签名
+          CSC_IDENTITY_AUTO_DISCOVERY: ${{ secrets.CSC_LINK != '' }}
+          CSC_LINK: ${{ secrets.CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: workcub-${{ matrix.artifact }}
+          path: |
+            dist/*.dmg
+            dist/*.zip
+            dist/*.exe

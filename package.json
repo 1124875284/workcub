@@ -1,0 +1,77 @@
+{
+  "name": "workcub",
+  "version": "0.6.0",
+  "private": true,
+  "description": "工位崽：你养在工位上的小崽子，反过来管你吃饭、起身、喝水",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --enable-logging",
+    "test": "node scripts/lint.js && node scripts/selftest.js && node scripts/weight-test.js",
+    "e2e": "node scripts/e2e.js",
+    "art": "electron scripts/shot-sheet.js docs/moods.png",
+    "icon": "electron scripts/make-icon.js",
+    "dist:mac": "electron-builder --mac && node scripts/make-dmg.js",
+    "dist:win": "electron-builder --win --x64 --dir && node scripts/patch-win-icon.js && electron-builder --win --x64 --prepackaged dist/win-unpacked",
+    "dist": "npm run dist:mac && npm run dist:win",
+    "test:ui": "node scripts/layout-test.js"
+  },
+  "devDependencies": {
+    "electron": "^41.7.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.gongweizai.app",
+    "productName": "工位崽",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json",
+      "!**/*.map"
+    ],
+    "asar": true,
+    "artifactName": "${productName}-${version}-${arch}.${ext}",
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.png",
+      "identity": null,
+      "darkModeSupport": true,
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ]
+    },
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "工位崽",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico"
+    }
+  },
+  "author": {
+    "name": "工位崽"
+  }
+}

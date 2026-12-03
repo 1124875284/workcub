@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>宠物美术对照表</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 16px;
+        background: #2b2536;
+        color: #e8e2f8;
+        font: 13px/1.4 -apple-system, 'PingFang SC', sans-serif;
+      }
+      h1 {
+        font-size: 15px;
+        margin: 0 0 12px;
+        font-weight: 600;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 90px repeat(5, 170px);
+        gap: 4px;
+        align-items: center;
+      }
+      .rowhead {
+        font-size: 12px;
+        color: #b6a9d6;
+        text-align: right;
+        padding-right: 6px;
+      }
+      .colhead {
+        font-size: 12px;
+        color: #b6a9d6;
+        text-align: center;
+      }
+      canvas {
+        width: 170px;
+        height: 200px;
+        display: block;
+      }
+      .cell {
+        background: radial-gradient(circle at 50% 45%, #3a3350, #2b2536);
+        border-radius: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>体型（横轴 plump）× 表情（纵轴 mood）</h1>
+    <div class="grid" id="grid"></div>
+    <script src="../src/shared/pet-art.js"></script>
+    <script>
+      const PLUMPS = [0, 0.25, 0.5, 0.75, 1];
+      const MOODS = ['idle', 'happy', 'shock', 'smug', 'sleep', 'stuffed'];
+      const grid = document.getElementById('grid');
+
+      grid.appendChild(cell('div', 'colhead', ''));
+      for (const p of PLUMPS) grid.appendChild(cell('div', 'colhead', `plump ${p}`));
+
+      for (const mood of MOODS) {
+        grid.appendChild(cell('div', 'rowhead', mood));
+        for (const p of PLUMPS) {
+          const wrap = document.createElement('div');
+          wrap.className = 'cell';
+          const cv = document.createElement('canvas');
+          cv.width = 340;
+          cv.height = 400;
+          wrap.appendChild(cv);
+          grid.appendChild(wrap);
+
+          PetArt.draw(cv.getContext('2d'), {
+            w: 340,
+            h: 400,
+            dpr: 1,
+            t: 400,
+            plump: p,
+            squish: 0,
+            mood,
+            gaze: { x: 0, y: 0 },
+            blink: 1,
+          });
+        }
+      }
+
+      function cell(tag, cls, text) {
+        const el = document.createElement(tag);
+        el.className = cls;
+        el.textContent = text;
+        return el;
+      }
+    </script>
+  </body>
+</html>

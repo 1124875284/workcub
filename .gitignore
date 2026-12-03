@@ -1,0 +1,13 @@
+node_modules/
+dist/
+out/
+.userdata/
+.ud-*/
+.tmp-e2e-*/
+.npm-cache/
+.electron-cache/
+.cache/
+build/icon.ico
+shot*.png
+*.log
+.DS_Store
