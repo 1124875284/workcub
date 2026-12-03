@@ -11,8 +11,8 @@
     "e2e": "node scripts/e2e.js",
     "art": "electron scripts/shot-sheet.js docs/moods.jpg",
     "icon": "electron scripts/make-icon.js",
-    "dist:mac": "electron-builder --mac && node scripts/make-dmg.js",
-    "dist:win": "electron-builder --win --x64 --dir && node scripts/patch-win-icon.js && electron-builder --win --x64 --prepackaged dist/win-unpacked",
+    "dist:mac": "electron-builder --mac --publish never && node scripts/make-dmg.js",
+    "dist:win": "electron-builder --win --x64 --dir --publish never && node scripts/patch-win-icon.js && electron-builder --win --x64 --prepackaged dist/win-unpacked --publish never",
     "dist": "npm run dist:mac && npm run dist:win",
     "test:ui": "node scripts/layout-test.js"
   },
@@ -47,7 +47,8 @@
             "arm64"
           ]
         }
-      ]
+      ],
+      "artifactName": "WorkCub-${version}-${arch}.${ext}"
     },
     "win": {
       "icon": "build/icon.png",
@@ -58,7 +59,8 @@
             "x64"
           ]
         }
-      ]
+      ],
+      "artifactName": "WorkCub-${version}-${arch}.${ext}"
     },
     "nsis": {
       "oneClick": false,

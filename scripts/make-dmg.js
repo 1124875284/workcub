@@ -20,7 +20,8 @@ const os = require('node:os');
 const ROOT = path.join(__dirname, '..');
 const pkg = require(path.join(ROOT, 'package.json'));
 const APP_NAME = `${pkg.build.productName}.app`;
-const OUT = path.join(ROOT, 'dist', `${pkg.build.productName}-${pkg.version}-${process.arch}.dmg`);
+// 与 electron-builder 的 artifactName 保持一致，产物名一律 ASCII
+const OUT = path.join(ROOT, 'dist', `WorkCub-${pkg.version}-${process.arch}.dmg`);
 
 function run(cmd, args, opts = {}) {
   return execFileSync(cmd, args, { stdio: ['ignore', 'pipe', 'pipe'], ...opts }).toString();

@@ -22,6 +22,13 @@ if (!fs.existsSync(exePath)) {
   process.exit(1);
 }
 
+if (!fs.existsSync(icoPath)) {
+  // CI 上最容易踩的就是这个：build/icon.ico 曾经被 .gitignore 忽略，
+  // 仓库里没有，electron-builder 又不会替你转（它只在图标是正方形 PNG 时转）。
+  console.error(`找不到 ${path.relative(path.join(__dirname, '..'), icoPath)}，图标必须随仓库提交`);
+  process.exit(1);
+}
+
 const exe = NtExecutable.from(fs.readFileSync(exePath), { ignoreCert: true });
 const res = NtExecutableResource.from(exe);
 

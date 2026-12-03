@@ -23,11 +23,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm ci
+      # 网络抽风是常态：Electron 二进制 143MB，断一次整轮就白跑
+      - run: npm ci --fetch-retries=5 --fetch-retry-mintimeout=20000 --fetch-retry-maxtimeout=120000
       - run: npm test
-      - run: npx electron scripts/make-icon.js
-        # 图标用 Electron 渲染，需要图形环境；无头 runner 上跳过不致命
-        continue-on-error: true
       - run: npm run dist:mac
         if: runner.os == 'macOS'
       - run: npm run dist:win
