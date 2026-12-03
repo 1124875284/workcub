@@ -1,44 +1,44 @@
 #!/bin/sh
-# 提交身份闸门：本项目只允许 1124875284 <qq1124875284@163.com>
+# 提交身份闸门（**可选**，没配置就放行）
 #
-# 规则来源：仓库所有者明确要求——每次提交前核对 user 和 email，
-# 不一致就停下来等人工确认，不允许"先提交再说"。
+# 为什么默认放行：这是一个开源仓库，贡献者用自己的邮箱提交是正常的。
+# 早期版本把维护者的邮箱写死在钩子里，等于把所有人挡在门外。
 #
-# 启用方式（core.hooksPath 不随 clone 自动生效，新机器要执行一次）：
-#   git config core.hooksPath .githooks
+# 维护者想锁死自己的提交身份，在本机执行一次：
+#   git config user.guardIdentity "1124875284 <qq1124875284@163.com>"
+# 配置之后，author 和 committer 必须与该字符串完全一致，否则拒绝提交。
 #
-# 检查的是 git 实际会写进 commit 的 author/committer 身份（git var），
-# 而不是只读 user.email —— GIT_AUTHOR_EMAIL 之类的环境变量能覆盖配置，
-# 只查配置会漏判。author 和 committer 两边都必须正确。
+# 注意查的是 git var GIT_AUTHOR_IDENT / GIT_COMMITTER_IDENT，而不是 user.email：
+# GIT_AUTHOR_EMAIL 之类的环境变量能覆盖配置，只查配置会漏判。
 
-EXPECTED_NAME="1124875284"
-EXPECTED_EMAIL="qq1124875284@163.com"
-
-fail() {
-  echo "" >&2
-  echo "❌ 提交被拦下：身份不符合本项目要求" >&2
-  echo "" >&2
-  echo "   期望：$EXPECTED_NAME <$EXPECTED_EMAIL>" >&2
-  echo "   实际 author    ：$1" >&2
-  echo "   实际 committer ：$2" >&2
-  echo "" >&2
-  echo "   请先确认后执行：" >&2
-  echo "     git config user.name  \"$EXPECTED_NAME\"" >&2
-  echo "     git config user.email \"$EXPECTED_EMAIL\"" >&2
-  echo "   （或检查是否有 GIT_AUTHOR_EMAIL / GIT_COMMITTER_EMAIL 在覆盖）" >&2
-  echo "" >&2
-  exit 1
-}
+GUARD=$(git config --get user.guardIdentity)
+if [ -z "$GUARD" ]; then
+  exit 0
+fi
 
 AUTHOR=$(git var GIT_AUTHOR_IDENT)
 COMMITTER=$(git var GIT_COMMITTER_IDENT)
 
+fail() {
+  echo "" >&2
+  echo "❌ 提交被拦下：身份与 user.guardIdentity 不一致" >&2
+  echo "" >&2
+  echo "   期望：$GUARD" >&2
+  echo "   实际 author    ：$AUTHOR" >&2
+  echo "   实际 committer ：$COMMITTER" >&2
+  echo "" >&2
+  echo "   想用别的身份提交，先清掉这条配置：" >&2
+  echo "     git config --unset user.guardIdentity" >&2
+  echo "" >&2
+  exit 1
+}
+
 case "$AUTHOR" in
-  "$EXPECTED_NAME <$EXPECTED_EMAIL> "*) ;;
-  *) fail "$AUTHOR" "$COMMITTER" ;;
+  "$GUARD "*) ;;
+  *) fail ;;
 esac
 
 case "$COMMITTER" in
-  "$EXPECTED_NAME <$EXPECTED_EMAIL> "*) ;;
-  *) fail "$AUTHOR" "$COMMITTER" ;;
+  "$GUARD "*) ;;
+  *) fail ;;
 esac

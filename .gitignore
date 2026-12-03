@@ -11,3 +11,5 @@ build/icon.ico
 shot*.png
 *.log
 .DS_Store
+.idea/
+.vscode/

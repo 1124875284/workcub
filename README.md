@@ -46,11 +46,14 @@ npm start
 
 > 国内装 Electron 二进制超时的话：`ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ npm install --registry=https://registry.npmmirror.com`
 
-提交前有一道身份闸门（`.githooks/pre-commit`）：`user.name` / `user.email` 不是 `1124875284 <qq1124875284@163.com>` 就直接拒绝提交。`core.hooksPath` 不随 clone 生效，**新克隆的机器要启用一次**：
+`.githooks/` 里有一个**可选**的提交身份闸门，默认不生效，不影响任何人提交。想给自己的仓库锁死身份时：
 
 ```bash
-git config core.hooksPath .githooks
+git config core.hooksPath .githooks                                   # 启用钩子（不随 clone 生效）
+git config user.guardIdentity "你的名字 <你的邮箱>"                    # 配了才会校验，不配就放行
 ```
+
+配好之后，author 和 committer 必须与 `user.guardIdentity` 完全一致，否则拒绝提交——用来防「换个身份就提交」的手滑，而不是管别人。
 
 ## 它做三件事
 
