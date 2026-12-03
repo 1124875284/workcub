@@ -21,7 +21,9 @@ app.whenReady().then(async () => {
   await new Promise((r) => setTimeout(r, 700));
 
   const image = await win.webContents.capturePage();
-  fs.writeFileSync(path.resolve(out), image.toPNG());
+  // 按扩展名选编码：README 引用的是 docs/moods.jpg，按 .png 硬编码会生成一个没人引用的文件
+  const jpeg = /\.jpe?g$/i.test(out);
+  fs.writeFileSync(path.resolve(out), jpeg ? image.toJPEG(92) : image.toPNG());
   console.log('written', path.resolve(out));
   app.quit();
 });

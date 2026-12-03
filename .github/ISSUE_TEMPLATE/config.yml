@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 先看设计取舍
+    url: https://github.com/1124875284/workcub/blob/main/docs/design.md
+    about: 有些看起来奇怪的行为是故意的，这里写了为什么
+  - name: 参与开发
+    url: https://github.com/1124875284/workcub/blob/main/CONTRIBUTING.md
+    about: 环境搭建、测试怎么跑、代码约定

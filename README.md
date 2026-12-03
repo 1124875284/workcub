@@ -1,5 +1,9 @@
 # 工位崽 · WorkCub
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-6b8afd.svg)](LICENSE)
+![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows-8a7cf0.svg)
+![Network](https://img.shields.io/badge/network-0%20requests-54b98d.svg)
+
 一只跟着你身体状态变化的桌面宠物。你在健康面板里填身高体重，它当场变胖变瘦；到饭点了，它会蹦出来告诉你这顿该点什么。
 
 ![工位崽](preview.png)
@@ -36,6 +40,18 @@ DMG 的来历见下面「打包相关的坑」第三条——`hdiutil create` �
 - 填完保存：体型当场变、预算算出来、推荐解锁，宠物回一句「记住了」
 
 改档案随时可以，面板里点「修改档案」。性别改了，名字也跟着改（男 → 小帅，女 → 小美）。
+
+## 隐私：它不联网
+
+没有账号、没有埋点、没有「检查更新」。`src/` 里一条网络请求都没有，可以自己验：
+
+```bash
+grep -rn "fetch(\|XMLHttpRequest\|http.request\|net.request" src/
+```
+
+- 档案、打卡、体重全存在本机：macOS `~/Library/Application Support/工位崽/state.json`，Windows `%APPDATA%\工位崽\state.json`
+- 没有任何数据回传；删掉这个文件等于清空所有记录
+- 饭点、起身、喝水提醒都是本地定时器算的，不依赖推送服务
 
 ## 跑起来（开发）
 
@@ -235,7 +251,7 @@ git config user.guardIdentity "你的名字 <你的邮箱>"                    #
 
 ## 宠物表情
 
-![表情对照表](docs/moods.png)
+![表情对照表](docs/moods.jpg)
 
 | mood | 触发 |
 |---|---|
@@ -360,3 +376,9 @@ npm run art
 久坐提醒第一版没考虑"用户根本不在电脑前"。测试环境没有真实输入，系统空闲时间一直涨，提醒永远不触发——这反而证明静默判断是对的，但它逼出了一个测试钩子。
 
 前两个坑现在由 `scripts/lint.js` 兜着：检查 electron 解构是否齐全、有没有"调用了但没声明"的函数。为了确认它真有用，把这三个错误重新注入跑过一遍，三个都能抓到。
+
+## 参与开发
+
+环境、测试、代码约定都在 [CONTRIBUTING.md](CONTRIBUTING.md)。一句话版本：三个测试全绿再提交，动了界面就贴截图。
+
+设计上的取舍记在 [docs/design.md](docs/design.md)——比如为什么体型要夸张、为什么提醒不会自己消失。对着它提 issue，会比对着现象提有效得多。

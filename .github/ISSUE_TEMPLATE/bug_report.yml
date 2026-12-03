@@ -1,0 +1,56 @@
+name: 问题反馈
+description: 崩了、不显示、数字不对，或者行为和描述不一样
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。有几条信息能大幅缩短排查时间，麻烦尽量填。
+        **提交前先看一眼「已知限制」**（README 末尾），部分现象是设计取舍而不是缺陷。
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      description: 安装包文件名里的版本号，或 `package.json` 里的 version
+      placeholder: 0.6.0
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: 系统
+      options:
+        - macOS (Apple Silicon)
+        - macOS (Intel)
+        - Windows 10
+        - Windows 11
+        - 其它
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么
+      description: 你做了什么、期望看到什么、实际看到什么
+      placeholder: |
+        1. 打开面板，填了 170cm / 67kg
+        2. 期望体型变圆一点
+        3. 实际没有任何变化
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: 复现步骤
+      description: 能稳定复现吗？大概几成概率出现？
+    validations:
+      required: false
+  - type: textarea
+    id: extra
+    attributes:
+      label: 截图 / 日志
+      description: |
+        界面问题请截图。崩溃或异常可以贴控制台输出：
+        macOS 从终端启动 `npm start` 能看到；打包版可以看「控制台.app」里搜 工位崽。
+    validations:
+      required: false
