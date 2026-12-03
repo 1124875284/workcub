@@ -46,6 +46,12 @@ npm start
 
 > 国内装 Electron 二进制超时的话：`ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ npm install --registry=https://registry.npmmirror.com`
 
+提交前有一道身份闸门（`.githooks/pre-commit`）：`user.name` / `user.email` 不是 `1124875284 <qq1124875284@163.com>` 就直接拒绝提交。`core.hooksPath` 不随 clone 生效，**新克隆的机器要启用一次**：
+
+```bash
+git config core.hooksPath .githooks
+```
+
 ## 它做三件事
 
 ### 1. 你的体重，就是它的体型
