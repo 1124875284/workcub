@@ -6,10 +6,12 @@
 
 ## 装到自己电脑上
 
+安装包在 [Releases](https://github.com/1124875284/workcub/releases) 里：
+
 | 平台 | 文件 | 怎么装 |
 |---|---|---|
-| macOS (Apple Silicon) | `工位崽-0.6.0-arm64.dmg` | 双击，把 app 拖进「应用程序」（或拖到 Applications 快捷方式） |
-| Windows 10/11 (x64) | `工位崽-0.6.0-x64.exe` | 双击安装，可以自选安装目录 |
+| macOS (Apple Silicon) | `WorkCub-0.6.0-arm64.dmg` | 双击，把 app 拖进「应用程序」（或拖到 Applications 快捷方式） |
+| Windows 10/11 (x64) | `WorkCub-0.6.0-x64.exe` | 双击安装，可以自选安装目录 |
 
 > **macOS 第一次打开会被拦。** 包没有签名（签名要 99 美元/年 + 苹果审核），系统会说「无法验证开发者」。右键点 `工位崽.app` → **打开** → 再点一次「打开」，之后就正常了。也可以在「系统设置 → 隐私与安全性」里点「仍要打开」。
 
