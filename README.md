@@ -1,5 +1,7 @@
 # 工位崽 · WorkCub
 
+[![打包](https://github.com/1124875284/workcub/actions/workflows/build.yml/badge.svg)](https://github.com/1124875284/workcub/actions/workflows/build.yml)
+[![Release](https://img.shields.io/github/v/release/1124875284/workcub?color=6b8afd)](https://github.com/1124875284/workcub/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-6b8afd.svg)](LICENSE)
 ![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows-8a7cf0.svg)
 ![Network](https://img.shields.io/badge/network-0%20requests-54b98d.svg)
@@ -382,3 +384,9 @@ npm run art
 环境、测试、代码约定都在 [CONTRIBUTING.md](CONTRIBUTING.md)。一句话版本：三个测试全绿再提交，动了界面就贴截图。
 
 设计上的取舍记在 [docs/design.md](docs/design.md)——比如为什么体型要夸张、为什么提醒不会自己消失。对着它提 issue，会比对着现象提有效得多。
+
+## 许可
+
+MIT。拿去改、拿去商用都行，保留版权声明即可。这个项目里没有专利、没有商业授权限制，也不需要 CLA。
+
+如果你基于它做了别的东西，不用告诉我，但**欢迎回来说一声**——比收到 star 高兴。
