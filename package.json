@@ -10,6 +10,7 @@
     "test": "node scripts/lint.js && node scripts/selftest.js && node scripts/weight-test.js",
     "e2e": "node scripts/e2e.js",
     "art": "electron scripts/shot-sheet.js docs/moods.jpg",
+    "social": "electron scripts/make-social.js",
     "icon": "electron scripts/make-icon.js",
     "dist:mac": "electron-builder --mac --publish never && node scripts/make-dmg.js",
     "dist:win": "electron-builder --win --x64 --dir --publish never && node scripts/patch-win-icon.js && electron-builder --win --x64 --prepackaged dist/win-unpacked --publish never",

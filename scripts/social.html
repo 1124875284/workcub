@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; padding: 0; }
+  body {
+    width: 1280px; height: 630px; overflow: hidden; position: relative;
+    background: radial-gradient(120% 120% at 76% 20%, #2b3358 0%, #171a2b 55%, #101220 100%);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+    color: #f2f3f8;
+  }
+  .left { position: absolute; left: 76px; top: 92px; width: 560px; }
+  .tag {
+    display: inline-block; font-size: 20px; letter-spacing: .12em;
+    color: #9fb0ff; border: 1px solid rgba(159,176,255,.45);
+    border-radius: 999px; padding: 6px 18px; margin-bottom: 26px;
+  }
+  h1 { font-size: 76px; margin: 0 0 8px; letter-spacing: .02em; line-height: 1.1; }
+  h1 small { display: block; font-size: 30px; font-weight: 400; color: #8f9bc4; letter-spacing: .18em; margin-top: 12px; }
+  p { font-size: 23px; line-height: 1.6; color: #c3c9de; margin: 26px 0 0; }
+  .meta { margin-top: 34px; font-size: 19px; color: #7f88ab; letter-spacing: .04em; }
+  /* 宠物用应用本身的绘制代码画，画布透明，不会带出图片底色 */
+  .pets { position: absolute; right: 30px; bottom: -4px; display: flex; align-items: flex-end; gap: 4px; }
+  canvas { width: 202px; height: 238px; display: block; }
+</style>
+</head>
+<body>
+  <div class="left">
+    <span class="tag">桌面宠物 · 本地运行</span>
+    <h1>工位崽<small>WORKCUB</small></h1>
+    <p>填上身高体重，它当场变胖变瘦。<br>到饭点，它告诉你这顿该点什么。</p>
+    <div class="meta">macOS · Windows　|　不联网，数据只存本地</div>
+  </div>
+  <div class="pets" id="pets"></div>
+
+  <script src="../src/shared/pet-art.js"></script>
+  <script>
+    // 三只不同体型，用应用本身的绘制代码，保证和桌面上的崽完全一致
+    const PLUMPS = [0.12, 0.5, 0.88];
+    const MOODS = ['happy', 'idle', 'smug'];
+    const host = document.getElementById('pets');
+    PLUMPS.forEach((plump, i) => {
+      const cv = document.createElement('canvas');
+      cv.width = 340;
+      cv.height = 400;
+      host.appendChild(cv);
+      PetArt.draw(cv.getContext('2d'), {
+        w: 340, h: 400, dpr: 1,
+        t: 400 + i * 60,
+        plump,
+        squish: 0,
+        mood: MOODS[i],
+        gaze: { x: 0, y: 0 },
+        blink: 1,
+      });
+    });
+  </script>
+</body>
+</html>
